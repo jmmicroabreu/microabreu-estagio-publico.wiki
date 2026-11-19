@@ -1,3 +1,4 @@
+> Guia para quem não é da área de informática.
 
 ---
 
@@ -23,19 +24,19 @@ O **PostgreSQL** (lê-se *"póst-gres-quiu-él"*, ou só *"Postgres"*) é o **pr
 - É **gratuito e open source**: não se paga licença e o código é público.
 - Existe com este nome **há cerca de 30 anos** (desde 1996) e é usado por empresas, bancos, governos e universidades em todo o mundo.
 - É conhecido por ser **muito fiável**: se o servidor desligar a meio de uma operação, os dados não ficam corrompidos.
-- **Versão atual:** a 18 é a versão estável. A 19 tem lançamento previsto para **19 de novembro de 2026**.
+- **Versão mais recente:** a **19**, lançada a 19 de novembro de 2026. A 18 continua suportada e é a mais usada nos guias de instalação.
 
 ---
 
-## 3. Para que serve na Micro Abreu?
+## 3. Para que serve no dia a dia?
 
-O PostgreSQL guarda a informação das aplicações que a Micro Abreu disponibiliza às escolas, por exemplo:
+Quase todos os programas que usamos guardam informação numa base de dados. Alguns exemplos onde o PostgreSQL pode ser usado:
 
-- dados dos **alunos** e das **inscrições**;
-- informação que é **sincronizada com o portal do Estado**;
-- dados usados pelos **programas locais das escolas** (bar, papelaria, secretaria, faturação).
+- **gestão escolar**: alunos, turmas, inscrições e notas;
+- **faturação e vendas**: produtos, preços, faturas e pagamentos;
+- **sites e aplicações**: contas de utilizador, encomendas, mensagens.
 
-Quando alguém numa escola consulta um aluno ou faz um pagamento no bar, o programa está a ler ou a escrever no PostgreSQL.
+Sempre que alguém consulta um registo ou faz um pagamento, o programa está a **ler** ou a **escrever** na base de dados.
 
 ---
 
@@ -60,7 +61,7 @@ Esta diferença é importante mais à frente.
 
 Tal como num edifício nem todos têm a chave de todas as salas, no PostgreSQL cada **utilizador** tem **permissões** diferentes:
 
-- um utilizador da aplicação do bar pode só **registar vendas**;
+- um utilizador de um programa de vendas pode só **registar vendas**;
 - um utilizador da secretaria pode **consultar e alterar** dados de alunos;
 - o **administrador** pode fazer tudo, incluindo criar utilizadores e fazer cópias de segurança.
 
@@ -68,9 +69,9 @@ Cada utilizador entra com o seu **nome de utilizador** e a sua **palavra-passe**
 
 ---
 
-## 6. Porque é que temos 3 servidores? (replicação)
+## 6. Porque é que se usam vários servidores? (replicação)
 
-A Micro Abreu tem **3 servidores PostgreSQL** com **os mesmos dados**. A isto chama-se **replicação**.
+Em sistemas importantes é comum ter **vários servidores PostgreSQL** (por exemplo, 3) com **os mesmos dados**. A isto chama-se **replicação**.
 
 **Analogia:** é como ter **o mesmo documento em 3 cofres diferentes**. Se um cofre ficar inacessível, os outros dois continuam a ter tudo.
 
@@ -95,13 +96,14 @@ Ter 3 servidores **não substitui as cópias de segurança**. Se alguém apagar 
 
 ## 8. Gerir as ligações: o "pooler"
 
-Cada vez que um programa fala com o PostgreSQL abre uma **ligação**, e abrir ligações gasta tempo e memória. Com muitas escolas e programas ao mesmo tempo, isto pesa.
+Cada vez que um programa fala com o PostgreSQL abre uma **ligação**, e abrir ligações gasta tempo e memória. Com muitos utilizadores e programas ao mesmo tempo, isto pesa.
 
 Um **pooler** (ex.: **Pgpool-II** ou **PgBouncer**) funciona como uma **receção**: mantém algumas ligações sempre abertas e vai-as emprestando a quem precisa.
 
 - O **PgBouncer** é uma receção **simples e rápida**: só gere as ligações.
 - O **Pgpool-II** é uma receção **mais completa**: também distribui as leituras pelos 3 servidores e trata do failover automaticamente.
 
+Mais detalhes em [[Pgpool-II]], [[PgBouncer]] e [[Comparação e Recomendação]].
 
 ---
 
